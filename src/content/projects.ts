@@ -34,6 +34,20 @@ export const projects: Project[] = [
     body: () => import("./projects/removing-chakra-ui.mdx"),
   },
   {
+    slug: "shared-button-migration",
+    title: "Rolling out shared Buttons across ~650 files",
+    summary:
+      "Built shared Button and Dropdown components for CloudSEK's platform, then migrated nearly 650 files to the new Button.",
+    period: "2025 – 2026",
+    role: "SDE Intern, Core Platform",
+    stack: ["React", "TypeScript", "Next.js"],
+    kind: "work",
+    links: {},
+    highlight: { value: "~650", label: "Files migrated" },
+    featured: true,
+    body: () => import("./projects/shared-button-migration.mdx"),
+  },
+  {
     slug: "motion-in-shared-ui",
     title: "Bringing Motion to a shared UI library",
     summary:

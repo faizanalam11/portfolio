@@ -1,0 +1,30 @@
+{/* DRAFT from what Faizan shared (built Button + Dropdown; Button migration touched ~650 files). Confirm accuracy + confidentiality, and fill the TODOs. */}
+
+## Context
+
+When screens build their own buttons and dropdowns, they drift apart: different sizes, different focus states, different disabled and loading behaviour. Shared components fix that, but only once the whole platform actually uses them.
+
+{/* TODO(Faizan): What existed before — one-off buttons per screen, Chakra's Button, an older shared version? Was this connected to removing Chakra UI? */}
+
+## What I built
+
+- A shared **Button** component for the platform.
+- A shared **Dropdown** component.
+
+{/* TODO(Faizan): Variants and sizes? Loading / disabled / icon support? Keyboard and screen-reader behaviour for the Dropdown? Built from scratch or on a primitive library? */}
+
+## The migration
+
+Building the component was half the job. Moving the platform onto it meant changing **nearly 650 files**, replacing every existing button with the shared one without changing how any screen behaved.
+
+{/* TODO(Faizan): How did you do it — codemod, scripted find-and-replace, by hand? How did you split it into reviewable merge requests? How did you check nothing broke (tests, visual QA, staged rollout)? */}
+
+## Result
+
+One Button across the platform: consistent look and behaviour everywhere a button appears, and future changes to it happen in one place instead of hundreds.
+
+## What I took away
+
+{/* TODO(Faizan): In your own words — e.g. what made a change this wide safe to ship, or what you'd do differently next time. */}
+
+A component library only pays off once adoption is complete. The migration is the work.
