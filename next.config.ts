@@ -1,3 +1,4 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -6,4 +7,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
 };
 
-export default nextConfig;
+// MDX files are imported by the project pages rather than routed, so pageExtensions stays default.
+const withMDX = createMDX();
+
+export default withMDX(nextConfig);

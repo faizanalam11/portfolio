@@ -8,6 +8,7 @@ import { experience } from "@/content/experience";
 import { projects } from "@/content/projects";
 import { siteConfig, socialLinks } from "@/content/site";
 import { stagger } from "@/lib/stagger";
+import CopyButton from "@/snippets/copy-button";
 
 export default function Home() {
   const featured = projects.filter((project) => project.featured);
@@ -66,13 +67,20 @@ export default function Home() {
         </p>
 
         <div className="reveal flex flex-wrap items-center gap-x-5 gap-y-3" style={stagger(3)}>
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-85"
-          >
-            <Mail className="size-4" aria-hidden />
-            Email me
-          </a>
+          <div className="flex items-center gap-1">
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-85"
+            >
+              <Mail className="size-4" aria-hidden />
+              Email me
+            </a>
+            <CopyButton
+              text={siteConfig.email}
+              label="Copy email address"
+              className="p-2.5 hover:bg-foreground/[0.04] dark:hover:bg-foreground/10"
+            />
+          </div>
           <a
             href={siteConfig.resume}
             target="_blank"

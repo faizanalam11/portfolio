@@ -1,0 +1,24 @@
+## Goals
+
+Two jobs: tell a recruiter who I am in about ten seconds, and be evidence of the frontend work I say I care about. If I claim to build fast, accessible interfaces, this site should be one.
+
+## Stack
+
+Next.js 16 (App Router, fully static), React 19 with the React Compiler, Tailwind CSS v4 design tokens, Motion for animation, MDX for these write-ups and Shiki for code highlighting at build time.
+
+## Details I cared about
+
+- **Performance.** Every page is prerendered. Images go through `next/image` — the profile photo is a 490 KB PNG on disk but is served as a WebP of a few kilobytes — and fonts are self-hosted with `next/font`, so text never shifts when they load.
+- **Accessibility.** A skip link, proper landmarks, visible focus rings, keyboard-operable tabs, and AA contrast in both themes. Entrance animations are pure CSS and switch off under `prefers-reduced-motion`; Motion is configured to respect it too.
+- **Theming without a flash.** The theme toggle renders both icons and lets CSS pick one, so server and client markup always match:
+
+```tsx
+<Sun className="size-4 dark:hidden" aria-hidden />
+<Moon className="hidden size-4 dark:block" aria-hidden />
+```
+
+- **Code that can't drift.** On [snippet](/snippets) pages, the code you read is the component file itself, read from disk at build time, so it's always exactly what's running in the preview.
+
+## Dogfooding
+
+The site is built from its own snippets. The copy buttons on every code block come from the [copy button](/snippets/copy-button) snippet, and the Preview / Code switcher on snippet pages is the [animated tabs](/snippets/animated-tabs) snippet.

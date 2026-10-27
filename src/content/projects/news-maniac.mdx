@@ -1,0 +1,27 @@
+## Overview
+
+News Maniac is a news reader I built while learning React and Tailwind CSS. You can browse headlines by category (IPL, Sports, Finance, Politics), search them by title, and open the full story at its source.
+
+## What's in it
+
+- **Category feeds** from NewsAPI's `everything` endpoint, with React Router handling navigation.
+- **Shimmer placeholders** while articles load, so the layout doesn't jump when data arrives.
+- **Instant title search**, filtered on the client with a small, case-insensitive helper:
+
+```js
+export function filterNews(searchText, data) {
+  return data?.filter((n) =>
+    n?.title?.toUpperCase()?.includes(searchText.toUpperCase())
+  );
+}
+```
+
+- **Responsive card grid** that works from phones through desktop.
+
+The hosted version is no longer online; the [demo video](https://youtu.be/MvMYbvo-mUQ) shows it in action.
+
+## What I'd do differently
+
+- **Call NewsAPI from a server route.** Requests made from the browser carry the API key with them, so anyone can lift it from the network tab.
+- **Use a data-fetching library such as React Query.** Caching, background refetching and request deduplication would replace the hand-rolled fetch-and-store logic, and switching back to a category would be instant.
+- **Use stable keys.** Articles are keyed by array index, which breaks React's reconciliation when the filtered list changes; the article URL is a natural unique key.

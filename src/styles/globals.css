@@ -58,6 +58,27 @@
   }
 }
 
+/* Shiki dual-theme output (see components/CodeBlock): colors live in --shiki-light / --shiki-dark. */
+.shiki {
+  overflow-x: auto;
+  padding: 1rem;
+  background: transparent;
+}
+
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+
+.shiki code {
+  font-family: var(--font-mono);
+}
+
 ::selection {
   background: color-mix(in oklab, var(--accent) 30%, transparent);
 }

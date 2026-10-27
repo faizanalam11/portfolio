@@ -1,0 +1,37 @@
+## Overview
+
+TubeNoter turns a YouTube video into study notes. Paste a link and it pulls the video's transcript, asks Google's Gemini model for concise notes (under 500 words), and shows them as formatted text you can listen to with text-to-speech or download as a PDF.
+
+## How it works
+
+1. The React frontend sends the video URL to a Node.js/Express API, authenticated with a bearer token.
+2. The API extracts the transcript with `youtube-transcript`, sends it to Gemini, and strips stray symbols (hashtags, asterisks) from the result.
+3. The frontend reads the streamed response with a `ReadableStream` reader:
+
+```js
+const reader = response.body.getReader();
+const decoder = new TextDecoder("utf-8");
+let result = "";
+
+while (true) {
+  const { done, value } = await reader.read();
+  if (done) break;
+  result += decoder.decode(value, { stream: true });
+}
+```
+
+4. Notes arrive as Markdown, so they're rendered with `marked` and **sanitized with DOMPurify** before being injected — model output is untrusted input:
+
+```js
+const createMarkup = (markdown) => ({
+  __html: DOMPurify.sanitize(marked(markdown)),
+});
+```
+
+## What I'd do differently
+
+Looking back at this code now:
+
+- **Render the stream progressively.** The UI waits for the whole response before showing anything. Updating state inside the read loop would show notes as Gemini writes them.
+- **Keep the token out of `localStorage`.** Any injected script can read it there; an `httpOnly` cookie can't be read from JavaScript at all.
+- **Show errors to the user.** Failed requests currently only reach the console, so the UI just stays empty.
