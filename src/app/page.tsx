@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, FileText, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import avatar from "@/assets/images/avatar.jpg";
+import profile from "@/assets/images/profile.png";
 import Section from "@/components/Section";
 import TagList from "@/components/TagList";
 import { experience } from "@/content/experience";
@@ -16,14 +16,17 @@ export default function Home() {
     <div className="flex flex-col gap-20">
       <section aria-labelledby="intro" className="flex flex-col gap-6">
         <div className="reveal flex items-center gap-4">
-          <Image
-            src={avatar}
-            alt={`Portrait of ${siteConfig.name}`}
-            placeholder="blur"
-            priority
-            sizes="64px"
-            className="size-16 rounded-full object-cover ring-1 ring-border"
-          />
+          {/* The photo is a wide shot, so zoom in around the face instead of showing the whole frame. */}
+          <div className="size-16 shrink-0 overflow-hidden rounded-full ring-1 ring-border">
+            <Image
+              src={profile}
+              alt={`Portrait of ${siteConfig.name}`}
+              placeholder="blur"
+              priority
+              sizes="128px"
+              className="size-full origin-[52%_37%] scale-150 object-cover"
+            />
+          </div>
           <div>
             <h1 id="intro" className="text-2xl font-semibold tracking-tight sm:text-3xl">
               {siteConfig.name}
