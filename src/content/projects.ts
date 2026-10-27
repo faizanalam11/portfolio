@@ -1,6 +1,5 @@
 import type { StaticImageData } from "next/image";
 import newsManiacCover from "@/assets/projects/news-maniac.jpg";
-import portfolioCover from "@/assets/projects/portfolio.png";
 import tubenoterCover from "@/assets/projects/tubenoter.png";
 
 export type Project = {
@@ -94,19 +93,6 @@ export const projects: Project[] = [
     },
     cover: newsManiacCover,
     body: () => import("./projects/news-maniac.mdx"),
-  },
-  {
-    slug: "portfolio",
-    title: "This site",
-    summary:
-      "A static Next.js portfolio built as a proof of craft: fast, accessible, and home to a lab of live UI snippets.",
-    period: "2026",
-    role: "Design & build",
-    stack: ["Next.js", "React", "Tailwind CSS", "Motion", "MDX"],
-    kind: "personal",
-    links: { source: "https://github.com/faizanalam11/portfolio" },
-    cover: portfolioCover,
-    body: () => import("./projects/portfolio.mdx"),
   },
 ];
 
