@@ -7,7 +7,7 @@ import { projects } from "@/content/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Case studies from frontend work at CloudSEK, plus personal projects.",
+  description: "Case studies from engineering work at CloudSEK, plus personal projects.",
 };
 
 export default function ProjectsPage() {

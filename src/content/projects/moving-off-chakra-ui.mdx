@@ -1,0 +1,25 @@
+## Context
+
+The platform was originally built on [Chakra UI](https://chakra-ui.com), and the team was moving to its own component library and design tokens. Running both side by side meant two ways to lay out and style a screen, two theming systems (Chakra's `useTheme` in JavaScript versus CSS variables), and Chakra's styling runtime shipped alongside our own components.
+
+This was a team-wide migration, and I took on a large share of it.
+
+## What I did
+
+- **Layout primitives → CSS Modules.** Most Chakra usage was `Box` and `Flex` with styling passed as props. I moved those styles into CSS Modules: about 7,000 lines of CSS across 30 new stylesheets, with plain elements in the markup.
+- **Theme lookups → CSS.** Code that read colours and spacing from `useTheme()` at runtime now uses CSS and design-token variables, so styling no longer depends on a JavaScript theme object.
+- **Interactive components → our own.** Chakra's Tooltip, Checkbox, Radio, Menu, Modal and Avatar were replaced with our in-house equivalents.
+- **Rebuilt Select and Pagination.** Where no in-house replacement existed, I built one. The Select (dropdown) and Pagination components were rewritten without Chakra, and later fixes kept the Select from breaking on long option text.
+
+## Result
+
+- **112 files off Chakra.**
+- **Two whole modules are now completely Chakra-free.**
+- Across the modules I worked in, the team took Chakra from 200 files down to 19.
+
+Chakra is still used in parts of the platform outside these areas, so the dependency itself is still installed. Removing it entirely is the next step.
+
+## What I took away
+
+Swapping components one-for-one is the easy part. The real work is the styling that was hiding in props and theme lookups, and the components that have no replacement yet and have to be built first.
+

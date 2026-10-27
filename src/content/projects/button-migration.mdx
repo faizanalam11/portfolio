@@ -1,0 +1,44 @@
+## Context
+
+CloudSEK's platform is a large Next.js monorepo with its own Button component. Many screens styled their buttons locally: colours, hover, active and disabled states, often with hard-coded hex values instead of design tokens.
+
+So when our button design was revamped, changing the Button component alone wouldn't have changed what users saw. Every one of those screens had to move onto it.
+
+## Getting the component ready
+
+Before migrating anything, the Button had to cover every case those screens were solving locally.
+
+- **Restyled every variant to the new design**: primary, secondary and tertiary, in default and small sizes, plus icon-only buttons, with hover, active and disabled states built on design tokens.
+- **A loading state that doesn't jump.** While loading, a spinner sits on top of the label, and the label stays in the layout with `visibility: hidden`, so the button keeps its exact width instead of shrinking around the spinner. Clicks are ignored, the button is marked `aria-disabled`, and it's taken out of the tab order until the request finishes.
+- **Tests before the rollout.** The Button had no tests, so I set up Jest and wrote its first test suite, grouped by rendering, click behaviour (including blocking clicks while disabled or loading), the classes each variant and size produces, and icon and loading modes.
+
+## Rolling it out across 620+ files
+
+The migration touched **620+ files**, in roughly 70 commits. A change that wide can't land as one merge request: nobody can review it, and it conflicts with everyone else's work the moment it's opened.
+
+- **One product area at a time.** Each area got its own branch and merge request, so each could be reviewed and merged on its own, and a problem in one area never blocked the others.
+- **The same move on every screen.** Find the hand-rolled or old button, match its look to a variant and size, swap in the Button component, then delete the screen's button CSS:
+
+```tsx
+// Before: the screen owns the look and every state
+<button className={styles.detailsLink}>View details</button>
+// ...plus ~20 lines of CSS for colour, hover, active and spacing
+
+// After: the Button component owns all of it
+<Button variant="tertiary" size="small">
+  View details
+</Button>
+```
+
+- **Keeping a long-running branch alive.** The rest of the platform kept shipping while this was in flight, so I resolved around 25 rounds of merge conflicts in a month to keep the migration in step with everyone else's work.
+
+## Result
+
+- **One Button everywhere.** All but one file in the platform now use the new Button.
+- **About 4,000 lines of per-screen CSS deleted**, with roughly 1,000 added back, for a net reduction of around 3,000 lines.
+- Hover, focus, disabled and loading behave the same on every screen, and the next design change happens in one file instead of hundreds.
+
+## What I took away
+
+Building the component was the small part; adoption was the work. Splitting the rollout by product area kept every review small enough to actually read, and kept the risk of each merge contained.
+

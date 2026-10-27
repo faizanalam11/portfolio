@@ -4,9 +4,9 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const siteConfig = {
   name: "Faizan Alam",
-  role: "Frontend Engineer",
+  role: "Full Stack Engineer",
   description:
-    "Frontend engineer building fast, accessible, well-tested interfaces with React, Next.js and TypeScript.",
+    "Full stack engineer building fast, well-tested web apps with React, Next.js, TypeScript and Node.js.",
   location: "Bengaluru, India",
   email: "faizanalam416@gmail.com",
   url: siteUrl,

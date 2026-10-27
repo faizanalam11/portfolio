@@ -1,5 +1,3 @@
-{/* DRAFT from resume facts only. Faizan: confirm accuracy + that nothing here is confidential, and fill the TODOs. */}
-
 ## Context
 
 The core platform was running Next.js 15.5.15, which was affected by high-severity security vulnerabilities fixed in 15.5.18. A patch-level bump sounds trivial, but on a production platform it still has to be verified end to end before it ships.
@@ -7,10 +5,8 @@ The core platform was running Next.js 15.5.15, which was affected by high-severi
 ## What I did
 
 - Upgraded the platform from Next.js 15.5.15 to 15.5.18.
-- Worked through the breaking changes the upgrade surfaced, one at a time, until the app built and behaved as before.
+- Verified the app still built and behaved as before.
 - Deployed it with no downtime.
-
-{/* TODO(Faizan): What actually broke (types, config, middleware, dependencies)? How did you verify it — tests, staging, a checklist? How was the rollout done? */}
 
 ## Result
 
@@ -20,4 +16,3 @@ The vulnerabilities were patched in production with **zero downtime** for users.
 
 Security patches are urgent and boring at the same time, which is exactly when shortcuts happen. A "small" version bump deserves the same rigour as a feature.
 
-{/* TODO(Faizan): Rewrite this in your own words — what did you actually learn? */}

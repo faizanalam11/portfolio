@@ -20,13 +20,12 @@ export const experience: Experience[] = [
     start: "Oct 2025",
     end: "Present",
     highlights: [
-      "Built shared Button and Dropdown components and migrated the platform to the new Button, a change spanning nearly 650 files.",
-      "Removed the Chakra UI dependency from the platform, cutting 6\u00a0MB from the UI bundle.",
-      "Upgraded the core platform from Next.js 15.5.15 to 15.5.18 to patch high-severity security vulnerabilities, resolving breaking changes with zero downtime.",
-      "Wrote the RFC for adopting Motion (Framer Motion) in the shared UI library and led the integration.",
-      "Built a conditional onboarding flow on React Context with a strict unidirectional data flow.",
+      "Restyled the Button component, including a layout-stable loading state, and rolled it out across 620+ files, deleting ~4,000 lines of per-screen CSS.",
+      "Took Chakra UI out of 112 files, making two whole modules Chakra-free, and rebuilt the Select (dropdown) and Pagination components without it.",
+      "Upgraded the core platform from Next.js 15.5.15 to 15.5.18 to patch high-severity security vulnerabilities, with zero downtime.",
+      "Wrote the RFC for adopting Motion (Framer Motion) in our component library and led the integration.",
       "Shipped the “Nexus on WhatsApp” integration end to end on webhooks, keeping it robust across browsers.",
-      "Set unit-testing standards for core platform components with Jest and React Testing Library.",
+      "Set up Jest and React Testing Library for our component library and wrote its first unit tests, setting the testing standard for core platform components.",
       "Review peers' merge requests on GitLab, keeping code quality and versioning consistent across the team.",
     ],
     stack: ["Next.js", "React", "TypeScript", "Motion", "Jest", "React Testing Library"],
@@ -52,11 +51,11 @@ export const skills = [
     group: "Frontend",
     items: ["React", "Next.js", "Redux Toolkit", "React Query", "Motion", "Tailwind CSS"],
   },
+  { group: "Backend", items: ["Node.js", "Express", "MongoDB", "SQL", "REST"] },
   {
     group: "Testing & tooling",
     items: ["Jest", "React Testing Library", "Vite", "Webpack", "Git", "GitLab"],
   },
-  { group: "Backend", items: ["Node.js", "Express", "MongoDB", "SQL", "REST"] },
 ];
 
 export const education = {

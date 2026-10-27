@@ -47,12 +47,13 @@ export default function Home() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
             </span>
-            Open to frontend roles
+            Open to full stack roles
           </p>
         )}
 
         <p className="reveal text-lg leading-relaxed text-pretty" style={stagger(2)}>
-          I build fast, accessible, well-tested interfaces with React, Next.js and TypeScript.
+          I build fast, well-tested web apps end to end, from React and Next.js interfaces to Node.js
+          APIs.
           I&apos;m currently an SDE Intern on the Core Platform team at{" "}
           <a
             href="https://www.cloudsek.com"
@@ -62,8 +63,8 @@ export default function Home() {
           >
             CloudSEK
           </a>
-          , where I cut 6&nbsp;MB from our UI bundle, led the move to Motion for animation, and ship
-          security-critical Next.js upgrades with zero downtime.
+          , where I restyled our Button component and rolled it out across 620+ files, and moved large
+          parts of the platform off Chakra UI.
         </p>
 
         <div className="reveal flex flex-wrap items-center gap-x-5 gap-y-3" style={stagger(3)}>
@@ -163,7 +164,7 @@ export default function Home() {
 
       <Section title="Get in touch" index={6}>
         <p className="leading-relaxed text-pretty">
-          I&apos;m looking for frontend engineering roles where performance, accessibility and craft
+          I&apos;m looking for full stack engineering roles where performance, reliability and craft
           matter. The fastest way to reach me is{" "}
           <a
             href={`mailto:${siteConfig.email}`}
